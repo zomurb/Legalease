@@ -57,6 +57,28 @@ Legalease is your personal privacy shield. It uses Google Gemini AI to analyze c
 - **Google Gemini API** (AI Analysis)
 - **Lucide React** (Icons)
 
+## ⚙️ Установка и Настройка
+1. **Клонируйте репозиторий:**
+   ```bash
+   git clone https://github.com/zomurb/Legalease.git
+   cd Legalease
+   ```
+2. **Установите зависимости:**
+   ```bash
+   npm install
+   ```
+3. **Настройте API ключ:**
+   Откройте файл `src/services/ai.ts` и вставьте ваш ключ Gemini API в переменную `GEMINI_API_KEY`.
+4. **Соберите проект:**
+   ```bash
+   npm run build
+   ```
+5. **Загрузите в браузер:**
+   - Откройте Chrome или Edge.
+   - Перейдите по адресу `chrome://extensions/`.
+   - Включите **Режим разработчика** (Developer mode).
+   - Нажмите **Загрузить распакованное расширение** (Load unpacked) и выберите папку `dist` в директории проекта.
+
 ---
 
 ## 👤 Author
