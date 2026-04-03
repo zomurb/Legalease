@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Legalease: AI T&C Analyzer",
+  "version": "1.0.0",
+  "description": "Simplify Terms & Conditions using AI. Highlight risks and red flags instantly.",
+  "action": {
+    "default_popup": "src/popup/index.html"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "service-worker-loader.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "assets/index.ts-DzH3_GbF.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "resources": [
+        "assets/index.ts-DzH3_GbF.js"
+      ],
+      "use_dynamic_url": false
+    }
+  ]
+}

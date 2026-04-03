@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-black font-sans;
+  }
+}
+
+.card-brutal {
+  @apply border-[3px] border-black shadow-brutal bg-white p-4 transition-all;
+}
+
+.btn-brutal {
+  @apply border-[3px] border-black shadow-brutal px-4 py-2 font-bold uppercase text-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all;
+}
