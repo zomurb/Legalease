@@ -1,1 +1,0 @@
-(function(){console.log(`[Legalease] Content script loaded`);})()

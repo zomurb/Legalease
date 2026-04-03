@@ -21,7 +21,7 @@
   "content_scripts": [
     {
       "js": [
-        "assets/index.ts-DzH3_GbF.js"
+        "assets/index.ts-D6rRxQtW.js"
       ],
       "matches": [
         "<all_urls>"
@@ -34,7 +34,7 @@
         "<all_urls>"
       ],
       "resources": [
-        "assets/index.ts-DzH3_GbF.js"
+        "assets/index.ts-D6rRxQtW.js"
       ],
       "use_dynamic_url": false
     }

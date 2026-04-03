@@ -1,8 +1,9 @@
-// Service to interact with Gemini API
-const GEMINI_API_KEY = ''; // User will need to provide this
+// Service to interact with Gemini API (Focus on risks and final advice)
+const GEMINI_API_KEY = 'AIzaSyB6QIkOvmjcD9sKXJBBfj0PfTUImTgvoIU';
 
 export interface AnalysisResponse {
   summary: string;
+  recommendation: string; // Финальный совет: "Соглашаться" или "Нет"
   clauses: {
     title: string;
     description: string;
@@ -10,43 +11,60 @@ export interface AnalysisResponse {
   }[];
 }
 
+const MODELS_TO_TRY = [
+  'gemini-3-flash',
+  'gemini-2.5-flash',
+  'gemini-1.5-flash'
+];
+
 export async function analyzePolicyText(text: string): Promise<AnalysisResponse> {
   if (!GEMINI_API_KEY) {
     throw new Error('Please set your Gemini API Key in src/services/ai.ts');
   }
 
   const prompt = `
-    Analyze the following Terms and Conditions / Privacy Policy text.
-    Identify potential risks for the user. 
-    Return a JSON object with:
-    1. "summary": A brief 2-sentence overview of the policy.
-    2. "clauses": An array of at most 5 important points. Each point has:
-       - "title": Short title (e.g., "Data Retention")
-       - "description": 1-sentence explanation.
-       - "risk": One of "low", "medium", or "high".
+    Ты — эксперт по цифровой безопасности. Проанализируй этот текст политики конфиденциальности.
+    
+    Требования к ответу:
+    1. Напиши краткое вступление (2 предложения).
+    2. Найди и опиши 5 главных рисков.
+    3. В самом конце дай ИТОГ: стоит ли пользователю принимать эти условия или лучше отказаться/быть очень осторожным.
+    
+    Ответь ТОЛЬКО в формате JSON на РУССКОМ языке.
+    
+    Структура:
+    {
+      "summary": "Вступление...",
+      "clauses": [
+        { "title": "Название риска", "description": "Подробное объяснение почему это опасно", "risk": "high|medium|low" }
+      ],
+      "recommendation": "Финальный совет: стоит ли соглашаться..."
+    }
 
-    Text:
-    ${text.slice(0, 10000)} // Limit text size
+    Текст:
+    ${text.slice(0, 15000)}
   `;
 
-  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        response_mime_type: "application/json"
-      }
-    })
-  });
+  for (const model of MODELS_TO_TRY) {
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { temperature: 0.1 }
+        })
+      });
 
-  if (!response.ok) {
-    const err = await response.json();
-    throw new Error(err.error?.message || 'AI Analysis failed');
+      if (!response.ok) continue;
+
+      const data = await response.json();
+      let content = data.candidates[0].content.parts[0].text;
+      content = content.replace(/```json/g, '').replace(/```/g, '').trim();
+      return JSON.parse(content);
+    } catch (e) {}
   }
 
-  const data = await response.json();
-  const content = data.candidates[0].content.parts[0].text;
-  
-  return JSON.parse(content);
+  throw new Error('Не удалось получить ответ от AI.');
 }

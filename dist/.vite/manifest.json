@@ -12,18 +12,18 @@
     "isEntry": true
   },
   "src/content/index.ts": {
-    "file": "assets/index.ts-DzH3_GbF.js",
+    "file": "assets/index.ts-D6rRxQtW.js",
     "name": "index.ts",
     "src": "src/content/index.ts",
     "isEntry": true
   },
   "src/popup/index.html": {
-    "file": "assets/index.html-NfBGQ6z5.js",
+    "file": "assets/index.html-BV8GbQaj.js",
     "name": "index.html",
     "src": "src/popup/index.html",
     "isEntry": true,
     "css": [
-      "assets/index-Cnt6nCeG.css"
+      "assets/index-DftTwxV8.css"
     ]
   }
 }
